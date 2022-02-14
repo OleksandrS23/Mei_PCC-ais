@@ -1,0 +1,568 @@
+openapi: 3.0.0
+info:
+  title: AIS
+  description: Mobility application
+  version: 0.0.1
+servers:
+  - url: http://localhost:2999
+    description: Mobility application
+tags:
+  - name: Vehicles
+  - name: Vehicles Types
+paths:
+  ## VEHICLES ##
+  /vehicle/private/:
+    post:
+      summary: Register an vehicle
+      tags:
+        - Vehicles
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+                  example: "Veiculo XPTO"
+                totalDistance:
+                  type: number
+                  example: 10
+                status_ID:
+                  type: number
+                  example: 1
+                vehicleType_id:
+                  type: number
+                  example: 2
+                area_Id:
+                  type: number
+                  example: 1
+      responses:
+        "201":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Vehicle_ID:
+                    type: number
+                    example: 8
+                  Description:
+                    type: string
+                    example: "Veiculo XPTO"
+                  TotalDistance:
+                    type: number
+                    example: 10
+                  Deleted:
+                    type: boolean
+                    example: false
+                  Status_ID:
+                    type: number
+                    example: 1
+                  VehicleType_ID:
+                    type: number
+                    example: 2
+                  Location_ID:
+                    type: number
+                    example: 1
+                  area_Id:
+                    type: number
+                    example: 1
+                  create_at:
+                    type: string
+                    example: "2022-01-31T16:57:00.236Z"
+                  updated_at:
+                    type: string
+                    example: "2022-01-31T16:57:00.236Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "404": # Status Code
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    get:
+      summary: Get all vehicles
+      tags:
+        - Vehicles
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    Vehicle_ID:
+                      type: number
+                      example: 4
+                    Description:
+                      type: number
+                      example: "Veiculo XPTO"
+                    TotalDistance:
+                      type: number
+                      example: 10
+                    Deleted:
+                      type: number
+                      example: false
+                    Status_ID:
+                      type: number
+                      example: 1
+                    VehicleType_ID:
+                      type: number
+                      example: 2
+                    Location_ID:
+                      type: number
+                      example: 1
+                    area_Id:
+                      type: number
+                      example: 1
+                    create_at:
+                      type: string
+                      example: "2022-01-31T16:33:44.366Z"
+                    updated_at:
+                      type: string
+                      example: "2022-01-31T16:33:44.366Z"
+                    vehicleAreaRef:
+                      type: object
+                      properties:
+                        area_id:
+                          type: number
+                          example: 1
+                        description:
+                          type: string
+                          example: "Barcelos"
+                        create_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.990Z"
+                    vehicleTypeRef:
+                      type: object
+                      properties:
+                        VehicleType_ID:
+                          type: number
+                          example: 2
+                        VehicleType:
+                          type: string
+                          example: "Bicicleta"
+                        CostMin:
+                          type: number
+                          example: 0.2
+                        create_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.986Z"
+                        updated_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.986Z"
+
+                    vehicleStatusRef:
+                      type: object
+                      properties:
+                        Status_ID:
+                          type: number
+                          example: 1
+                        description:
+                          type: string
+                          example: "Ativo"
+                        isVehicle:
+                          type: boolean
+                          example: true
+                        isTravel:
+                          type: boolean
+                          example: false
+                        create_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.983Z"
+                        updated_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.983Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /vehicle/private/{id}:
+    get:
+      summary: Get vehicle by id
+      tags:
+        - Vehicles
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the vehicle to get
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    Vehicle_ID:
+                      type: number
+                      example: 4
+                    Description:
+                      type: number
+                      example: "Veiculo XPTO"
+                    TotalDistance:
+                      type: number
+                      example: 10
+                    Deleted:
+                      type: number
+                      example: false
+                    Status_ID:
+                      type: number
+                      example: 1
+                    VehicleType_ID:
+                      type: number
+                      example: 2
+                    Location_ID:
+                      type: number
+                      example: 1
+                    area_Id:
+                      type: number
+                      example: 1
+                    create_at:
+                      type: string
+                      example: "2022-01-31T16:33:44.366Z"
+                    updated_at:
+                      type: string
+                      example: "2022-01-31T16:33:44.366Z"
+                    vehicleAreaRef:
+                      type: object
+                      properties:
+                        area_id:
+                          type: number
+                          example: 1
+                        description:
+                          type: string
+                          example: "Barcelos"
+                        create_at:
+                          type: string
+                          example: "2022-01-31T15:55:50.990Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "404": # Status Code
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    put:
+      summary: Edit vehicle by id
+      tags:
+        - Vehicles
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the vehicle to get
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+                  example: "Veiculo alterado XPTO"
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Vehicle_ID:
+                    type: number
+                    example: 8
+                  Description:
+                    type: string
+                    example: "Veiculo XPTO"
+                  TotalDistance:
+                    type: number
+                    example: 10
+                  Deleted:
+                    type: boolean
+                    example: false
+                  Status_ID:
+                    type: number
+                    example: 1
+                  VehicleType_ID:
+                    type: number
+                    example: 2
+                  Location_ID:
+                    type: number
+                    example: 1
+                  area_Id:
+                    type: number
+                    example: 1
+                  create_at:
+                    type: string
+                    example: "2022-01-31T16:57:00.236Z"
+                  updated_at:
+                    type: string
+                    example: "2022-01-31T16:57:00.236Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "404": # Status Code
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    delete:
+      summary: Delete vehicle by id
+      tags:
+        - Vehicles
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the vehicle to get
+      responses:
+        "204":
+          description: No Content
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "404": # Status Code
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+  ## VEHICLES TYPES##
+  /vehicle/private/vehicletype/:
+    get:
+      summary: Get all types of vehicles
+      tags:
+        - Vehicles Types
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    vehicletype_id:
+                      type: number
+                      example: 1
+                    vehicletype:
+                      type: string
+                      example: "Trotinete"
+                    costmin:
+                      type: number
+                      example: 0.2,
+                    create_at:
+                      type: string
+                      example: "2022-02-05T01:43:26.160Z"
+                    updated_at:
+                      type: string
+                      example: "2022-02-05T01:43:26.160Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    post:
+      summary: Create a new Vehicle Type
+      tags:
+        - Vehicles Types
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vehicletype:
+                  type: string
+                  example: "Trotinete"
+                cost:
+                  type: number
+                  example: 0.20
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vehicletype_id:
+                    type: number
+                    example: 1
+                  vehicletype:
+                    type: string
+                    example: "Trotinete"
+                  costmin:
+                    type: number
+                    example: 0.2,
+                  create_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+                  updated_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+  /vehicle/private/vehicletype/{id}:
+    get:
+      summary: Get vehicle type by ID
+      tags:
+        - Vehicles Types
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the vehicle type to get
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vehicletype_id:
+                    type: number
+                    example: 1
+                  vehicletype:
+                    type: string
+                    example: "Trotinete"
+                  costmin:
+                    type: number
+                    example: 0.2
+                  create_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+                  updated_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    put:
+      summary: Change price by id
+      tags:
+        - Vehicles Types
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cost:
+                  type: number
+                  example: 0.20
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vehicletype_id:
+                    type: number
+                    example: 1
+                  vehicletype:
+                    type: string
+                    example: "Trotinete"
+                  costmin:
+                    type: number
+                    example: 0.2
+                  create_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+                  updated_at:
+                    type: string
+                    example: "2022-02-05T01:43:26.160Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+######################### Security #########################
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+  responses: # Default responses
+    "400":
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Bad Request"
+    "401":
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Unauthorized
+    "404":
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Not Found
+    "500":
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Internal Server Error"

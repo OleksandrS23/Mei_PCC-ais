@@ -1,0 +1,12 @@
+FROM node:16
+
+WORKDIR /app
+
+COPY ./app/package*.json ./
+RUN yarn install
+RUN yarn global add nodemon
+RUN yarn add -D sucrase
+
+COPY ./app .
+
+CMD [ "sh", "startup.sh" ]

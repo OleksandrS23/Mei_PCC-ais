@@ -1,0 +1,371 @@
+openapi: 3.0.0
+info:
+  title: AIS
+  description: Mobility application
+  version: 0.0.1
+servers:
+  - url: http://localhost:2999
+    description: Mobility application
+tags:
+  - name: Travels
+paths:
+  ## AUTHENTICATION ##
+  /travel/private/start:
+    post:
+      summary: Start a new travel
+      tags:
+        - Travels
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vehicle_id:
+                  type: number
+                  example: 1
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  travel_id:
+                    type: number
+                    example: 1
+                  vehicle_id:
+                    type: number
+                    example: 1
+                  start_date:
+                    type: string
+                    example: "2022-02-05T18:23:59.431Z"
+                  end_date:
+                    type: string
+                    example: null
+                  total_time:
+                    type: string
+                    example: null
+                  total_distance:
+                    type: string
+                    example: null
+                  travelfeedback:
+                    type: string
+                    example: null
+                  issharing:
+                    type: boolean
+                    example: false
+                  geo_start_id:
+                    type: number
+                    example: 1
+                  geo_end_id:
+                    type: number
+                    example: null
+                  user_id:
+                    type: number
+                    example: 1
+                  status_id:
+                    type: number
+                    example: 1
+                  created_at:
+                    type: string
+                    example: "2022-02-05T18:23:59.431Z"
+                  updated_at:
+                    type: string
+                    example: "2022-02-05T18:23:59.431Z"
+                  vehicle:
+                    type: object
+                    properties:
+                      vehicle_id:
+                        type: number
+                        example: 1
+                      identity_id:
+                        type: number
+                        example: 1
+                      deleted:
+                        type: boolean
+                        example: false
+                      created_at:
+                        type: string
+                        example: "2022-02-05T18:22:04.893Z"
+                      updated_at:
+                        type: string
+                        example: "2022-02-05T18:22:04.893Z"
+                  status:
+                    type: object
+                    properties:
+                      status_id:
+                        type: number
+                        example: 1
+                      description:
+                        type: string
+                        example: "INICIADA"
+                      created_at:
+                        type: string
+                        example: "2022-02-05T18:21:18.883Z"
+                      updated_at:
+                        type: string
+                        example: "2022-02-05T18:21:18.883Z"
+        "400":
+          $ref: "#/components/responses/400"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /travel/private/end/{id}:
+    post:
+      summary: Ends a travel
+      tags:
+        - Travels
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the travel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                feedback:
+                  type: string
+                  example: "Foi uma boa viagem!"
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  travel_id:
+                    type: number
+                    example: 1
+                  vehicle_id:
+                    type: number
+                    example: 1
+                  start_date:
+                    type: string
+                    example: "2022-02-05T18:22:17.303Z"
+                  end_date:
+                    type: string
+                    example: "2022-02-05T18:35:59.494Z"
+                  total_time:
+                    type: number
+                    example: 14
+                  total_distance:
+                    type: number
+                    example: 10
+                  travelfeedback:
+                    type: string
+                    example: "Foi uma boa viagem!"
+                  issharing:
+                    type: boolean
+                    example: false
+                  geo_start_id:
+                    type: number
+                    example: 1
+                  geo_end_id:
+                    type: number
+                    example: 2
+                  user_id:
+                    type: number
+                    example: 1
+                  status_id:
+                    type: number
+                    example: 2
+                  created_at:
+                    type: string
+                    example: "2022-02-05T18:22:17.303Z"
+                  updated_at:
+                    type: string
+                    example: "2022-02-05T18:35:59.497Z"
+        "400":
+          $ref: "#/components/responses/400"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /travel/private/:
+    get:
+      summary: Get all travels of the user
+      tags:
+        - Travels
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    travel_id:
+                      type: number
+                      example: 1
+                    vehicle_id:
+                      type: number
+                      example: 1
+                    start_date:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+                    end_date:
+                      type: string
+                      example: null
+                    total_time:
+                      type: number
+                      example: null
+                    total_distance:
+                      type: number
+                      example: null
+                    travelfeedback:
+                      type: string
+                      example: null
+                    issharing:
+                      type: boolean
+                      example: false
+                    geo_start_id:
+                      type: number
+                      example: 1
+                    geo_end_id:
+                      type: number
+                      example: 1
+                    user_id:
+                      type: number
+                      example: 1
+                    status_id:
+                      type: number
+                      example: 1
+                    created_at:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+                    updated_at:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+        "400":
+          $ref: "#/components/responses/400"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /travel/private/{id}:
+    get:
+      summary: Get a travel by id
+      tags:
+        - Travels
+      security:
+        - BearerAuth: []
+
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    travel_id:
+                      type: number
+                      example: 1
+                    vehicle_id:
+                      type: number
+                      example: 1
+                    start_date:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+                    end_date:
+                      type: string
+                      example: null
+                    total_time:
+                      type: number
+                      example: null
+                    total_distance:
+                      type: number
+                      example: null
+                    travelfeedback:
+                      type: string
+                      example: null
+                    issharing:
+                      type: boolean
+                      example: false
+                    geo_start_id:
+                      type: number
+                      example: 1
+                    geo_end_id:
+                      type: number
+                      example: 1
+                    user_id:
+                      type: number
+                      example: 1
+                    status_id:
+                      type: number
+                      example: 1
+                    created_at:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+                    updated_at:
+                      type: string
+                      example: "2022-02-05T17:14:12.653Z"
+        "400":
+          $ref: "#/components/responses/400"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+######################### Security #########################
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+  responses: # Default responses
+    "400":
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Bad Request"
+    "401":
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Unauthorized
+    "404":
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Not Found
+    "500":
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Internal Server Error"

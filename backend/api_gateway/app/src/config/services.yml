@@ -1,0 +1,53 @@
+services:
+  ########################
+  #### Authentication ####
+  ########################
+  - name: auth
+    description: Auhtentication microservice
+    connection: http://m_auth:3001
+    paths:
+      - originalPath: public
+        targetPath: public
+        authentication: false
+      - originalPath: private
+        targetPath: private
+        authentication: true
+  ########################
+  ####     Users      ####
+  ########################
+  - name: user
+    description: Users microservice
+    connection: http://m_users:3002
+    paths:
+      - originalPath: public
+        targetPath: public
+        authentication: false
+      - originalPath: private
+        targetPath: private
+        authentication: true
+  ########################
+  ####    Vehicles    ####
+  ########################
+  - name: vehicle
+    description: Vehicle microservice
+    connection: http://m_vehicles:3003
+    paths:
+      - originalPath: public
+        targetPath: public
+        authentication: false
+      - originalPath: private
+        targetPath: private
+        authentication: true
+  ########################
+  ####    Vehicles    ####
+  ########################
+  - name: travel
+    description: Travel microservice
+    connection: http://m_travels:3004
+    paths:
+      - originalPath: public
+        targetPath: public
+        authentication: false
+      - originalPath: private
+        targetPath: private
+        authentication: true

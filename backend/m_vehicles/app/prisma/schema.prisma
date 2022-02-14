@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model vehicle {
+  vehicle_id       Int         @id @default(autoincrement())
+  description      String
+  totaldistance    Float
+  deleted          Boolean     @default(false)
+  status_id        Int
+  vehicletype_id   Int
+  location_id      Int? //Not implemented
+  area_id          Int
+  create_at        DateTime    @default(now())
+  updated_at       DateTime    @default(now())
+  vehicletyperef   vehicletype @relation(fields: [vehicletype_id], references: [vehicletype_id])
+  vehiclearearef   area        @relation(fields: [area_id], references: [area_id])
+  vehiclestatusref status      @relation(fields: [status_id], references: [status_id])
+
+  @@map("Vehicle")
+}
+
+model vehicletype {
+  vehicletype_id Int       @id @default(autoincrement())
+  vehicletype    String
+  costmin        Float
+  create_at      DateTime  @default(now())
+  updated_at     DateTime  @default(now())
+  vehicles       vehicle[]
+
+  @@map("VehicleType")
+}
+
+model status {
+  status_id   Int       @id @default(autoincrement())
+  description String
+  create_at   DateTime  @default(now())
+  updated_at  DateTime  @default(now())
+  vehicles    vehicle[]
+
+  @@map("Status")
+}
+
+model area {
+  area_id     Int       @id @default(autoincrement())
+  description String
+  create_at   DateTime  @default(now())
+  vehicles    vehicle[]
+
+  @@map("Area")
+}

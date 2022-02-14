@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model travel {
+  travel_id      Int       @id @default(autoincrement())
+  vehicle_id     Int
+  start_date     DateTime  @default(now())
+  end_date       DateTime?
+  total_time     Decimal?
+  total_distance Decimal?
+  travelfeedback String?
+  issharing      Boolean?  @default(false)
+  geo_start_id   Int
+  geo_end_id     Int? 
+  user_id        Int
+  status_id      Int       @default(1)
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @default(now()) @updatedAt
+  status         status    @relation(fields: [status_id], references: [status_id])
+  vehicle        vehicle   @relation(fields: [vehicle_id], references: [vehicle_id])
+  user           user      @relation(fields: [user_id], references: [user_id])
+  geo            geo[]
+
+  @@map("Travel")
+}
+
+model status {
+  status_id   Int      @id @default(autoincrement())
+  description String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+  travels     travel[]
+
+  @@map("Status")
+}
+
+model vehicle {
+  vehicle_id  Int      @id @default(autoincrement())
+  identity_id Int
+  deleted     Boolean? @default(false)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+  travels     travel[]
+
+  @@map("Vehicle")
+}
+
+model user {
+  user_id     Int      @id @default(autoincrement())
+  identity_id Int
+  deleted     Boolean? @default(false)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+  travels     travel[]
+
+  @@map("User")
+}
+
+model geo {
+  geo_id            Int      @id @default(autoincrement())
+  longitude         Decimal
+  latitude          Decimal
+  travel_id         Int?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @default(now()) @updatedAt
+  travel            travel?  @relation(fields: [travel_id], references: [travel_id])
+
+  @@map("Geo")
+}

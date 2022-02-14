@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model user {
+  user_id     Int      @id @default(autoincrement())
+  name        String
+  email       String
+  deleted     Boolean  @default(false)
+  create_at   DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  usertype_id Int      @default(2)
+  usertype    usertype @relation(fields: [usertype_id], references: [usertype_id])
+
+  @@map("User")
+}
+
+model usertype {
+  usertype_id Int      @id @default(autoincrement())
+  userRole    String
+  create_at   DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  users       user[]
+
+  @@map("UserType")
+}

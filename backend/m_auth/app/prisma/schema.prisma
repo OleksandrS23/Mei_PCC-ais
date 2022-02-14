@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model authentication {
+  auth_id         Int @id @default(autoincrement())
+  auth_email      String
+  auth_password   String
+  deleted         Boolean?    @default(false)
+  created_at      DateTime    @default(now())
+  updated_at      DateTime    @updatedAt()
+  identity_id     Int
+  role            String      @default("Cliente")
+  access          access[]
+
+  @@map("Authentication")
+}
+
+model access {
+  access_id   Int      @id @default(autoincrement())
+  token       String
+  expire      DateTime
+  invalid     Boolean? @default(false)
+  auth_id     Int
+  auth        authentication @relation(fields: [auth_id], references: [auth_id])
+
+  @@map("AccessLog")
+}
+
+model reset {
+  reset_id            Int      @id @default(autoincrement())
+  auth_id             Int
+  code                String
+  reseted             Boolean
+  active              Boolean
+  generateDate        DateTime  @default(now())
+  expire              DateTime
+
+  @@map("ResetPassword")
+}

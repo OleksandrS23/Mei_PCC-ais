@@ -1,0 +1,212 @@
+openapi: 3.0.0
+info:
+  title: AIS
+  description: Mobility application
+  version: 0.0.1
+servers:
+  - url: http://localhost:2999
+    description: Mobility application
+tags:
+  - name: Authentication
+  - name: Reset
+paths:
+  ## AUTHENTICATION ##
+  /auth/public/login:
+    post:
+      summary: Sign in
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "email@dominio.pt"
+                password:
+                  type: string
+                  example: "secret_password"
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJyb2xlIjoiQ2xpZW50ZSIsImlhdCI6MTY0MzY1MDcyOSwiZXhwIjoxNjQzNzM3MTI5LCJzdWIiOiIxIn0.NUEYtijHx7b9-7yj88OMuAKB0P8t-Srv5KYqKAqTeRU"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                    example: Email or password don't matches!
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /auth/private/logout:
+    post:
+      summary: Sign out from application
+      tags:
+        - Authentication
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                    example: "Log out with success"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "400": # Status Code
+          $ref: "#/components/responses/400"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+  ## RESET PASSWORD ##
+  /auth/public/reset:
+    post:
+      summary: "Get code to reset password of an email"
+      tags:
+        - Reset
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+              required:
+                - email
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                    example: "Email Sended"
+        "404":
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /auth/public/password:
+    post:
+      summary: "Reset password from code"
+      tags:
+        - Reset
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "87674FC0"
+                password:
+                  type: string
+                  example: "testereset"
+              required:
+                - code
+                - password
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Password reseted with success"
+        "404":
+          $ref: "#/components/responses/404"
+        "400":
+          description: Invalid Code
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid Code"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+######################### Security #########################
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+  responses: # Default responses
+    "400":
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Bad Request"
+    "401":
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Unauthorized
+    "404":
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Not Found
+    "500":
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Internal Server Error"

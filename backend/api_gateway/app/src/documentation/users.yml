@@ -1,0 +1,235 @@
+openapi: 3.0.0
+info:
+  title: AIS
+  description: Mobility application
+  version: 0.0.1
+servers:
+  - url: http://localhost:2999
+    description: Mobility application
+tags:
+  - name: Users
+paths:
+  ## USERS ##
+  /user/public/register:
+    post:
+      summary: Register an user.
+      tags:
+        - Users
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - name
+                - email
+                - password
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  User_ID:
+                    type: string
+                    example: 1
+                  Name:
+                    type: string
+                    example: "Sergio"
+                  Email:
+                    type: string
+                    example: "email@dominio.pt"
+                  deleted:
+                    type: boolean
+                    example: false
+                  create_at:
+                    type: string
+                    example: "2022-01-30T15:56:46.326Z"
+                  updated_at:
+                    type: string
+                    example: "2022-01-30T15:56:46.330Z"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /user/private/me:
+    get:
+      summary: Get current profile
+      tags:
+        - Users
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  User_ID:
+                    type: number
+                    example: 1
+                  Name:
+                    type: string
+                    example: "Nome completo"
+                  Email:
+                    type: string
+                    example: "email@dominio.pt"
+                  create_at:
+                    type: string
+                    example: "2022-01-29T15:44:52.496Z"
+                  updated_at:
+                    type: string
+                    example: "2022-01-29T15:44:52.496Z"
+                  userType_id:
+                    type: number
+                    example: 1
+                  deleted:
+                    type: boolean
+                    example: false
+                  userType:
+                    type: object
+                    properties:
+                      UserType_ID:
+                        type: number
+                        example: 2
+                      UserRole:
+                        type: string
+                        example: "Cliente"
+                      create_at:
+                        type: string
+                        example: "2022-01-29T15:44:12.570Z"
+                      updated_at:
+                        type: string
+                        example: "2022-01-29T15:44:12.570Z"
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+  /user/private/:
+    put:
+      summary: Update an user
+      tags:
+        - Users
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: "Nome completo"
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  User_ID:
+                    type: number
+                    example: 1
+                  Name:
+                    type: string
+                    example: "Nome completo"
+                  Email:
+                    type: string
+                    example: "email@dominio.pt"
+                  create_at:
+                    type: string
+                    example: "2022-01-29T15:44:52.496Z"
+                  updated_at:
+                    type: string
+                    example: "2022-01-29T15:44:52.496Z"
+                  userType_id:
+                    type: number
+                    example: 1
+                  deleted:
+                    type: boolean
+                    example: false
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "404": # Status Code
+          $ref: "#/components/responses/404"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+    delete:
+      summary: Delete an user
+      tags:
+        - Users
+      security:
+        - BearerAuth: []
+      responses:
+        "204":
+          description: No Content
+        "401": # Status Code
+          $ref: "#/components/responses/401"
+        "500": # Status Code
+          $ref: "#/components/responses/500"
+
+######################### Security #########################
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+  responses: # Default responses
+    "400":
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Bad Request"
+    "401":
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Unauthorized
+    "404":
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: Not Found
+    "500":
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              Message:
+                type: string
+                example: "Internal Server Error"

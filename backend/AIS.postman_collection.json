@@ -1,0 +1,3786 @@
+{
+	"info": {
+		"_postman_id": "1a50bb9d-3603-47f1-9a16-af3e5d5df650",
+		"name": "AIS",
+		"description": "Mobility application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "public",
+					"item": [
+						{
+							"name": "Sign in",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"email@dominio.pt\",\n    \"password\": \"secret_password\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/public/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"public",
+										"login"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"email@dominio.pt\",\n    \"password\": \"secret_password\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"login"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJyb2xlIjoiQ2xpZW50ZSIsImlhdCI6MTY0MzY1MDcyOSwiZXhwIjoxNjQzNzM3MTI5LCJzdWIiOiIxIn0.NUEYtijHx7b9-7yj88OMuAKB0P8t-Srv5KYqKAqTeRU\"\n}"
+								},
+								{
+									"name": "Bad Request",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"email@dominio.pt\",\n    \"password\": \"secret_password\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"login"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Email or password don't matches!\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"email@dominio.pt\",\n    \"password\": \"secret_password\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"login"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Get code to reset password of an email",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"eu anim labore\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/public/reset",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"public",
+										"reset"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"eu anim labore\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/reset",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"reset"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Email Sended\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"eu anim labore\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/reset",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"reset"
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"email\": \"eu anim labore\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/reset",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"reset"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Reset password from code",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"code\": \"87674FC0\",\n    \"password\": \"testereset\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/public/password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"public",
+										"password"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"code\": \"87674FC0\",\n    \"password\": \"testereset\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"password"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"message\": \"Password reseted with success\"\n}"
+								},
+								{
+									"name": "Invalid Code",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"code\": \"87674FC0\",\n    \"password\": \"testereset\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"password"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"message\": \"Invalid Code\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"code\": \"87674FC0\",\n    \"password\": \"testereset\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"password"
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"code\": \"87674FC0\",\n    \"password\": \"testereset\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/public/password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"public",
+												"password"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "private",
+					"item": [
+						{
+							"name": "Sign out from application",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/auth/private/logout",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"private",
+										"logout"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/auth/private/logout",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"private",
+												"logout"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Log out with success\"\n}"
+								},
+								{
+									"name": "Bad Request",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/auth/private/logout",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"private",
+												"logout"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Bad Request\"\n}"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/auth/private/logout",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"private",
+												"logout"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/auth/private/logout",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"private",
+												"logout"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "private",
+					"item": [
+						{
+							"name": "Update an user",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Nome completo\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"private",
+										""
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"Nome completo\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"User_ID\": 1,\n \"Name\": \"Nome completo\",\n \"Email\": \"email@dominio.pt\",\n \"create_at\": \"2022-01-29T15:44:52.496Z\",\n \"updated_at\": \"2022-01-29T15:44:52.496Z\",\n \"userType_id\": 1,\n \"deleted\": false\n}"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"Nome completo\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"Nome completo\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"Nome completo\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Delete an user",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/user/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"private",
+										""
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "No Content",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												""
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Get current profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/user/private/me",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"private",
+										"me"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/me",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												"me"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"User_ID\": 1,\n \"Name\": \"Nome completo\",\n \"Email\": \"email@dominio.pt\",\n \"create_at\": \"2022-01-29T15:44:52.496Z\",\n \"updated_at\": \"2022-01-29T15:44:52.496Z\",\n \"userType_id\": 1,\n \"deleted\": false,\n \"userType\": {\n  \"UserType_ID\": 2,\n  \"UserRole\": \"Cliente\",\n  \"create_at\": \"2022-01-29T15:44:12.570Z\",\n  \"updated_at\": \"2022-01-29T15:44:12.570Z\"\n }\n}"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/me",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												"me"
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/user/private/me",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"private",
+												"me"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "public",
+					"item": [
+						{
+							"name": "Register an user.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"dolore consequat\",\n    \"email\": \"voluptate laborum pariatur veniam in\",\n    \"password\": \"qui in\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/public/register",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"public",
+										"register"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Created",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"dolore consequat\",\n    \"email\": \"voluptate laborum pariatur veniam in\",\n    \"password\": \"qui in\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/public/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"public",
+												"register"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"User_ID\": \"Lorem et\",\n \"Name\": \"Sergio\",\n \"Email\": \"email@dominio.pt\",\n \"deleted\": false,\n \"create_at\": \"2022-01-30T15:56:46.326Z\",\n \"updated_at\": \"2022-01-30T15:56:46.330Z\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"name\": \"dolore consequat\",\n    \"email\": \"voluptate laborum pariatur veniam in\",\n    \"password\": \"qui in\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/public/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"public",
+												"register"
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "travel/private",
+			"item": [
+				{
+					"name": "Get all travels of the user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/travel/private/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"travel",
+								"private",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Ok",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n {\n  \"travel_id\": 1,\n  \"vehicle_id\": 1,\n  \"start_date\": \"2022-02-05T17:14:12.653Z\",\n  \"end_date\": \"non dolore minim\",\n  \"total_time\": 8817933.03339146,\n  \"total_distance\": 89501287.33149958,\n  \"travelfeedback\": \"labore\",\n  \"issharing\": false,\n  \"geo_start_id\": 1,\n  \"geo_end_id\": 1,\n  \"user_id\": 1,\n  \"status_id\": 1,\n  \"created_at\": \"2022-02-05T17:14:12.653Z\",\n  \"updated_at\": \"2022-02-05T17:14:12.653Z\"\n },\n {\n  \"travel_id\": 1,\n  \"vehicle_id\": 1,\n  \"start_date\": \"2022-02-05T17:14:12.653Z\",\n  \"end_date\": \"ex pariatur\",\n  \"total_time\": 59895244.549458176,\n  \"total_distance\": 33480588.81909415,\n  \"travelfeedback\": \"in magna\",\n  \"issharing\": false,\n  \"geo_start_id\": 1,\n  \"geo_end_id\": 1,\n  \"user_id\": 1,\n  \"status_id\": 1,\n  \"created_at\": \"2022-02-05T17:14:12.653Z\",\n  \"updated_at\": \"2022-02-05T17:14:12.653Z\"\n }\n]"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Bad Request\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Start a new travel",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"vehicle_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/travel/private/start",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"travel",
+								"private",
+								"start"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"vehicle_id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/start",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"start"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"travel_id\": 1,\n \"vehicle_id\": 1,\n \"start_date\": \"2022-02-05T18:23:59.431Z\",\n \"end_date\": \"in\",\n \"total_time\": \"dolore culpa Lorem nostrud dolor\",\n \"total_distance\": \"ea occaecat dolore veniam\",\n \"travelfeedback\": \"ut do ex veniam\",\n \"issharing\": false,\n \"geo_start_id\": 1,\n \"geo_end_id\": 53011506.09049147,\n \"user_id\": 1,\n \"status_id\": 1,\n \"created_at\": \"2022-02-05T18:23:59.431Z\",\n \"updated_at\": \"2022-02-05T18:23:59.431Z\",\n \"vehicle\": {\n  \"vehicle_id\": 1,\n  \"identity_id\": 1,\n  \"deleted\": false,\n  \"created_at\": \"2022-02-05T18:22:04.893Z\",\n  \"updated_at\": \"2022-02-05T18:22:04.893Z\"\n },\n \"status\": {\n  \"status_id\": 1,\n  \"description\": \"INICIADA\",\n  \"created_at\": \"2022-02-05T18:21:18.883Z\",\n  \"updated_at\": \"2022-02-05T18:21:18.883Z\"\n }\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"vehicle_id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/start",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"start"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Bad Request\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"vehicle_id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/start",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"start"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Ends a travel",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"feedback\": \"Foi uma boa viagem!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/travel/private/end/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"travel",
+								"private",
+								"end",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "-42191779",
+									"description": "(Required) Numeric ID of the travel"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Ok",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"feedback\": \"Foi uma boa viagem!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/end/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"end",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-42191779",
+											"description": "(Required) Numeric ID of the travel"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"travel_id\": 1,\n \"vehicle_id\": 1,\n \"start_date\": \"2022-02-05T18:22:17.303Z\",\n \"end_date\": \"2022-02-05T18:35:59.494Z\",\n \"total_time\": 14,\n \"total_distance\": 10,\n \"travelfeedback\": \"Foi uma boa viagem!\",\n \"issharing\": false,\n \"geo_start_id\": 1,\n \"geo_end_id\": 2,\n \"user_id\": 1,\n \"status_id\": 2,\n \"created_at\": \"2022-02-05T18:22:17.303Z\",\n \"updated_at\": \"2022-02-05T18:35:59.497Z\"\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"feedback\": \"Foi uma boa viagem!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/end/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"end",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-42191779",
+											"description": "(Required) Numeric ID of the travel"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Bad Request\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"feedback\": \"Foi uma boa viagem!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/end/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										"end",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-42191779",
+											"description": "(Required) Numeric ID of the travel"
+										}
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get a travel by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/travel/private/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"travel",
+								"private",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Ok",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n {\n  \"travel_id\": 1,\n  \"vehicle_id\": 1,\n  \"start_date\": \"2022-02-05T17:14:12.653Z\",\n  \"end_date\": \"non dolore minim\",\n  \"total_time\": 8817933.03339146,\n  \"total_distance\": 89501287.33149958,\n  \"travelfeedback\": \"labore\",\n  \"issharing\": false,\n  \"geo_start_id\": 1,\n  \"geo_end_id\": 1,\n  \"user_id\": 1,\n  \"status_id\": 1,\n  \"created_at\": \"2022-02-05T17:14:12.653Z\",\n  \"updated_at\": \"2022-02-05T17:14:12.653Z\"\n },\n {\n  \"travel_id\": 1,\n  \"vehicle_id\": 1,\n  \"start_date\": \"2022-02-05T17:14:12.653Z\",\n  \"end_date\": \"ex pariatur\",\n  \"total_time\": 59895244.549458176,\n  \"total_distance\": 33480588.81909415,\n  \"travelfeedback\": \"in magna\",\n  \"issharing\": false,\n  \"geo_start_id\": 1,\n  \"geo_end_id\": 1,\n  \"user_id\": 1,\n  \"status_id\": 1,\n  \"created_at\": \"2022-02-05T17:14:12.653Z\",\n  \"updated_at\": \"2022-02-05T17:14:12.653Z\"\n }\n]"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Bad Request\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/travel/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"travel",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id"
+										}
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "vehicle/private",
+			"item": [
+				{
+					"name": "{id}",
+					"item": [
+						{
+							"name": "Get vehicle by id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-72482105",
+											"description": "(Required) Numeric ID of the vehicle to get"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n {\n  \"Vehicle_ID\": 4,\n  \"Description\": -66260677.79545788,\n  \"TotalDistance\": 10,\n  \"Deleted\": 83325747.19128329,\n  \"Status_ID\": 1,\n  \"VehicleType_ID\": 2,\n  \"Location_ID\": 1,\n  \"area_Id\": 1,\n  \"create_at\": \"2022-01-31T16:33:44.366Z\",\n  \"updated_at\": \"2022-01-31T16:33:44.366Z\",\n  \"vehicleAreaRef\": {\n   \"area_id\": 1,\n   \"description\": \"Barcelos\",\n   \"create_at\": \"2022-01-31T15:55:50.990Z\"\n  }\n },\n {\n  \"Vehicle_ID\": 4,\n  \"Description\": 25540734.221058205,\n  \"TotalDistance\": 10,\n  \"Deleted\": 44817461.662039936,\n  \"Status_ID\": 1,\n  \"VehicleType_ID\": 2,\n  \"Location_ID\": 1,\n  \"area_Id\": 1,\n  \"create_at\": \"2022-01-31T16:33:44.366Z\",\n  \"updated_at\": \"2022-01-31T16:33:44.366Z\",\n  \"vehicleAreaRef\": {\n   \"area_id\": 1,\n   \"description\": \"Barcelos\",\n   \"create_at\": \"2022-01-31T15:55:50.990Z\"\n  }\n }\n]"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Edit vehicle by id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"description\": \"Veiculo alterado XPTO\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-72482105",
+											"description": "(Required) Numeric ID of the vehicle to get"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"description\": \"Veiculo alterado XPTO\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Vehicle_ID\": 8,\n \"Description\": \"Veiculo XPTO\",\n \"TotalDistance\": 10,\n \"Deleted\": false,\n \"Status_ID\": 1,\n \"VehicleType_ID\": 2,\n \"Location_ID\": 1,\n \"area_Id\": 1,\n \"create_at\": \"2022-01-31T16:57:00.236Z\",\n \"updated_at\": \"2022-01-31T16:57:00.236Z\"\n}"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"description\": \"Veiculo alterado XPTO\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"description\": \"Veiculo alterado XPTO\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"description\": \"Veiculo alterado XPTO\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Delete vehicle by id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "-72482105",
+											"description": "(Required) Numeric ID of the vehicle to get"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "No Content",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Not Found",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Not Found\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle to get"
+												}
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "vehicletype",
+					"item": [
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "Get vehicle type by ID",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<Bearer Token>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "-72482105",
+													"description": "(Required) Numeric ID of the vehicle type to get"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Ok",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "-72482105",
+															"description": "(Required) Numeric ID of the vehicle type to get"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"vehicletype_id\": 1,\n \"vehicletype\": \"Trotinete\",\n \"costmin\": 0.2,\n \"create_at\": \"2022-02-05T01:43:26.160Z\",\n \"updated_at\": \"2022-02-05T01:43:26.160Z\"\n}"
+										},
+										{
+											"name": "Unauthorized",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "-72482105",
+															"description": "(Required) Numeric ID of the vehicle type to get"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"Message\": \"Unauthorized\"\n}"
+										},
+										{
+											"name": "Internal Server Error",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "-72482105",
+															"description": "(Required) Numeric ID of the vehicle type to get"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Change price by id",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<Bearer Token>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"cost\": 0.2\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Ok",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"cost\": 0.2\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"vehicletype_id\": 1,\n \"vehicletype\": \"Trotinete\",\n \"costmin\": 0.2,\n \"create_at\": \"2022-02-05T01:43:26.160Z\",\n \"updated_at\": \"2022-02-05T01:43:26.160Z\"\n}"
+										},
+										{
+											"name": "Unauthorized",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"cost\": 0.2\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"Message\": \"Unauthorized\"\n}"
+										},
+										{
+											"name": "Internal Server Error",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"description": "Added as a part of security scheme: bearer",
+														"key": "Authorization",
+														"value": "Bearer <token>"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"cost\": 0.2\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/vehicle/private/vehicletype/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"vehicle",
+														"private",
+														"vehicletype",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Get all types of vehicles",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										"vehicletype",
+										""
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Ok",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n {\n  \"vehicletype_id\": 1,\n  \"vehicletype\": \"Trotinete\",\n  \"costmin\": -84233572.65935816,\n  \"create_at\": \"2022-02-05T01:43:26.160Z\",\n  \"updated_at\": \"2022-02-05T01:43:26.160Z\"\n },\n {\n  \"vehicletype_id\": 1,\n  \"vehicletype\": \"Trotinete\",\n  \"costmin\": 50233305.821189106,\n  \"create_at\": \"2022-02-05T01:43:26.160Z\",\n  \"updated_at\": \"2022-02-05T01:43:26.160Z\"\n }\n]"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Create a new Vehicle Type",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<Bearer Token>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"vehicletype\": \"Trotinete\",\n    \"cost\": 0.2\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										"vehicletype",
+										""
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Created",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"vehicletype\": \"Trotinete\",\n    \"cost\": 0.2\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"vehicletype_id\": 1,\n \"vehicletype\": \"Trotinete\",\n \"costmin\": 20428533.487841666,\n \"create_at\": \"2022-02-05T01:43:26.160Z\",\n \"updated_at\": \"2022-02-05T01:43:26.160Z\"\n}"
+								},
+								{
+									"name": "Unauthorized",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"vehicletype\": \"Trotinete\",\n    \"cost\": 0.2\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "Unauthorized",
+									"code": 401,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Unauthorized\"\n}"
+								},
+								{
+									"name": "Internal Server Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"vehicletype\": \"Trotinete\",\n    \"cost\": 0.2\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/vehicle/private/vehicletype/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"vehicle",
+												"private",
+												"vehicletype",
+												""
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Register an vehicle",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"Veiculo XPTO\",\n    \"totalDistance\": 10,\n    \"status_ID\": 1,\n    \"vehicleType_id\": 2,\n    \"area_Id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicle/private/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicle",
+								"private",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Ok",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"description\": \"Veiculo XPTO\",\n    \"totalDistance\": 10,\n    \"status_ID\": 1,\n    \"vehicleType_id\": 2,\n    \"area_Id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Vehicle_ID\": 8,\n \"Description\": \"Veiculo XPTO\",\n \"TotalDistance\": 10,\n \"Deleted\": false,\n \"Status_ID\": 1,\n \"VehicleType_ID\": 2,\n \"Location_ID\": 1,\n \"area_Id\": 1,\n \"create_at\": \"2022-01-31T16:57:00.236Z\",\n \"updated_at\": \"2022-01-31T16:57:00.236Z\"\n}"
+						},
+						{
+							"name": "Unauthorized",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"description\": \"Veiculo XPTO\",\n    \"totalDistance\": 10,\n    \"status_ID\": 1,\n    \"vehicleType_id\": 2,\n    \"area_Id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Unauthorized\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"description\": \"Veiculo XPTO\",\n    \"totalDistance\": 10,\n    \"status_ID\": 1,\n    \"vehicleType_id\": 2,\n    \"area_Id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Not Found\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"description\": \"Veiculo XPTO\",\n    \"totalDistance\": 10,\n    \"status_ID\": 1,\n    \"vehicleType_id\": 2,\n    \"area_Id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get all vehicles",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<Bearer Token>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vehicle/private/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicle",
+								"private",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Ok",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n {\n  \"Vehicle_ID\": 4,\n  \"Description\": 17438684.869790316,\n  \"TotalDistance\": 10,\n  \"Deleted\": -80237579.33646993,\n  \"Status_ID\": 1,\n  \"VehicleType_ID\": 2,\n  \"Location_ID\": 1,\n  \"area_Id\": 1,\n  \"create_at\": \"2022-01-31T16:33:44.366Z\",\n  \"updated_at\": \"2022-01-31T16:33:44.366Z\",\n  \"vehicleAreaRef\": {\n   \"area_id\": 1,\n   \"description\": \"Barcelos\",\n   \"create_at\": \"2022-01-31T15:55:50.990Z\"\n  },\n  \"vehicleTypeRef\": {\n   \"VehicleType_ID\": 2,\n   \"VehicleType\": \"Bicicleta\",\n   \"CostMin\": 0.2,\n   \"create_at\": \"2022-01-31T15:55:50.986Z\",\n   \"updated_at\": \"2022-01-31T15:55:50.986Z\"\n  },\n  \"vehicleStatusRef\": {\n   \"Status_ID\": 1,\n   \"description\": \"Ativo\",\n   \"isVehicle\": true,\n   \"isTravel\": false,\n   \"create_at\": \"2022-01-31T15:55:50.983Z\",\n   \"updated_at\": \"2022-01-31T15:55:50.983Z\"\n  }\n },\n {\n  \"Vehicle_ID\": 4,\n  \"Description\": -52426257.96082545,\n  \"TotalDistance\": 10,\n  \"Deleted\": 16834046.99617949,\n  \"Status_ID\": 1,\n  \"VehicleType_ID\": 2,\n  \"Location_ID\": 1,\n  \"area_Id\": 1,\n  \"create_at\": \"2022-01-31T16:33:44.366Z\",\n  \"updated_at\": \"2022-01-31T16:33:44.366Z\",\n  \"vehicleAreaRef\": {\n   \"area_id\": 1,\n   \"description\": \"Barcelos\",\n   \"create_at\": \"2022-01-31T15:55:50.990Z\"\n  },\n  \"vehicleTypeRef\": {\n   \"VehicleType_ID\": 2,\n   \"VehicleType\": \"Bicicleta\",\n   \"CostMin\": 0.2,\n   \"create_at\": \"2022-01-31T15:55:50.986Z\",\n   \"updated_at\": \"2022-01-31T15:55:50.986Z\"\n  },\n  \"vehicleStatusRef\": {\n   \"Status_ID\": 1,\n   \"description\": \"Ativo\",\n   \"isVehicle\": true,\n   \"isTravel\": false,\n   \"create_at\": \"2022-01-31T15:55:50.983Z\",\n   \"updated_at\": \"2022-01-31T15:55:50.983Z\"\n  }\n }\n]"
+						},
+						{
+							"name": "Unauthorized",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Unauthorized\"\n}"
+						},
+						{
+							"name": "Internal Server Error",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/vehicle/private/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vehicle",
+										"private",
+										""
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n \"Message\": \"Internal Server Error\"\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "<Bearer Token>",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:2999",
+			"type": "string"
+		}
+	]
+}

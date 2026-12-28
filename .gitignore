@@ -106,3 +106,11 @@ dist
 
 # TernJS port file
 .tern-port
+
+# secrets stay out of git
+.env
+.env.*
+!.env.example
+serviceAccount.json
+*.key
+*.pem
